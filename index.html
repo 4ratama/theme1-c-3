@@ -2,12 +2,60 @@
 <html lang="ja">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>おうち晩ご飯チェック</title>
 	<link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<h1>おうち晩ご飯チェック</h1>
+	<header class="app-header">
+		<h1 class="app-title">🏠 おうち晩ご飯チェック</h1>
+		<button type="button" id="settings-btn" class="icon-btn" aria-label="設定">⚙</button>
+	</header>
+
+	<main class="container">
+		<nav class="tabs">
+			<button type="button" class="tab active" aria-current="page">今日</button>
+			<button type="button" class="tab" disabled>明日</button>
+			<button type="button" class="tab" disabled>週間予定</button>
+		</nav>
+
+		<section id="summary" class="summary-box">
+			<p class="summary-main">今日の晩ご飯：<span id="eat-count">0</span>人分</p>
+			<p class="summary-sub">（食べる：<span id="eat-num">0</span>人 / 食べない：<span id="skip-num">0</span>人 / 未定：<span id="undecided-num">0</span>人）</p>
+		</section>
+
+		<section id="answer" class="answer-box">
+			<h2>今日の晩ご飯、どうする？</h2>
+			<label for="name-input">名前</label>
+			<input type="text" id="name-input" class="name-input" placeholder="例：お父さん、長男" autocomplete="off">
+			<div class="answer-buttons">
+				<button type="button" id="btn-eat" class="answer-btn btn-eat">食べる</button>
+				<button type="button" id="btn-skip" class="answer-btn btn-skip">食べない</button>
+				<button type="button" id="btn-undecided" class="answer-btn btn-undecided">未定</button>
+			</div>
+		</section>
+
+		<section id="family" class="family-box">
+			<h2>家族の回答</h2>
+			<!--
+				app.js 担当・style.css 担当へ：1人分のカードの形
+				<li class="family-card">
+					<span class="member-name">名前</span>
+					<span class="member-status status-eat">食べる</span>
+				</li>
+				member-status に付ける class と色の予定
+				  食べる   : status-eat       （緑）
+				  食べない : status-skip      （灰）
+				  未定     : status-undecided （黄）
+			-->
+			<ul id="status-list" class="status-list"></ul>
+		</section>
+
+		<div class="footer-actions">
+			<button type="button" id="reset-btn" class="reset-btn">全部消す</button>
+		</div>
+	</main>
+
 	<script src="app.js"></script>
 </body>
 </html>
