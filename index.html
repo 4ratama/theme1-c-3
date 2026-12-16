@@ -8,6 +8,27 @@
 </head>
 <body>
 	<h1>おうち晩ご飯チェック</h1>
+
+	<section>
+		<input type="text" id="name-input" placeholder="名前">
+		<div>
+			<button type="button" id="btn-eat">食べる</button>
+			<button type="button" id="btn-skip">食べない</button>
+			<button type="button" id="btn-undecided">未定</button>
+		</div>
+	</section>
+
+	<section>
+		<p>今夜の晩ご飯：<span id="eat-count">0</span>人分</p>
+	</section>
+
+	<section>
+		<h2>家族の回答</h2>
+		<ul id="status-list"></ul>
+	</section>
+
+	<button type="button" id="reset-btn">全部消す</button>
+
 	<script src="app.js"></script>
 </body>
 </html>
