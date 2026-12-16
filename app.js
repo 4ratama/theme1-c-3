@@ -1,10 +1,8 @@
-const nameLabel = document.createElement("label");
-nameLabel.htmlFor = "name-input";
-nameLabel.textContent = "名前";
+const eatButton = document.getElementById("btn-eat");
+const eatCount = document.getElementById("eat-count");
+let count = Number(eatCount.textContent);
 
-const nameInput = document.createElement("input");
-nameInput.type = "text";
-nameInput.id = "name-input";
-nameInput.name = "name";
-
-document.body.append(nameLabel, nameInput);
+eatButton.addEventListener("click", () => {
+	count += 1;
+	eatCount.textContent = String(count);
+});
