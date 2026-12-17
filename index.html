@@ -8,51 +8,63 @@
 </head>
 <body>
 	<header class="app-header">
-		<h1 class="app-title">🏠 おうち晩ご飯チェック</h1>
-		<button type="button" id="settings-btn" class="icon-btn" aria-label="設定">⚙</button>
+		<h1 class="app-title"><span class="title-icon" aria-hidden="true">🍚</span>おうち晩ご飯チェック</h1>
+		<p class="app-sub">今夜のごはん、何人分つくる？</p>
 	</header>
 
 	<main class="container">
 		<nav class="tabs">
-			<button type="button" class="tab active" aria-current="page">今日</button>
-			<button type="button" class="tab" disabled>明日</button>
-			<button type="button" class="tab" disabled>週間予定</button>
+			<button type="button" id="settings-btn" class="tab" disabled>⚙<small>準備中</small></button>
+			<button type="button" id="tab-today" class="tab active" aria-current="page">今日</button>
+			<button type="button" id="tab-tomorrow" class="tab">明日</button>
+			<button type="button" id="tab-week" class="tab">週間予定</button>
 		</nav>
 
-		<section id="summary" class="summary-box">
-			<p class="summary-main">今日の晩ご飯：<span id="eat-count">0</span>人分</p>
-			<p class="summary-sub">（食べる：<span id="eat-num">0</span>人 / 食べない：<span id="skip-num">0</span>人 / 未定：<span id="undecided-num">0</span>人）</p>
+		<!-- 週間予定のときだけ表示。7日分の列は app.js が作る -->
+		<section id="week-strip" class="week-strip" hidden>
+			<div id="week-days" class="week-days"></div>
+			<p class="week-legend">数字は必要な人分、「未」はまだ答えていない人です。日をタップすると下に内訳が出ます</p>
+			<p class="week-total">この7日間の合計 <span id="week-sum">0</span>人分</p>
 		</section>
 
-		<section id="answer" class="answer-box">
-			<h2>今日の晩ご飯、どうする？</h2>
-			<label for="name-input">名前</label>
-			<input type="text" id="name-input" class="name-input" placeholder="例：お父さん、長男" autocomplete="off">
-			<div class="answer-buttons">
-				<button type="button" id="btn-eat" class="answer-btn btn-eat">食べる</button>
-				<button type="button" id="btn-skip" class="answer-btn btn-skip">食べない</button>
-				<button type="button" id="btn-undecided" class="answer-btn btn-undecided">未定</button>
+		<section id="summary" class="summary-box" aria-live="polite">
+			<p class="summary-main"><span id="summary-title">今日</span>の晩ご飯 <span id="eat-count">0</span>人分</p>
+			<p class="summary-sub">
+				食べる<span id="eat-num">0</span>人／食べない<span id="skip-num">0</span>人／未定<span id="undecided-num">0</span>人／まだ答えていない<span id="unanswered-num">0</span>人
+			</p>
+		</section>
+
+		<section class="size-box">
+			<label for="family-size">何人家族ですか？</label>
+			<div class="size-row">
+				<input type="number" id="family-size" min="1" max="10" step="1" inputmode="numeric">
+				<span>人</span>
 			</div>
+			<p id="size-message" class="message" role="alert"></p>
 		</section>
 
-		<section id="family" class="family-box">
-			<h2>家族の回答</h2>
-			<!--
-				app.js 担当・style.css 担当へ：1人分のカードの形
-				<li class="family-card">
-					<span class="member-name">名前</span>
-					<span class="member-status status-eat">食べる</span>
-				</li>
-				member-status に付ける class と色の予定
-				  食べる   : status-eat       （緑）
-				  食べない : status-skip      （灰）
-				  未定     : status-undecided （黄）
-			-->
-			<ul id="status-list" class="status-list"></ul>
+		<section class="add-box">
+			<button type="button" id="add-open-btn" class="add-open-btn" aria-label="家族を登録">＋ 家族を登録</button>
+			<p id="full-message" class="note" hidden>全員登録済みです</p>
+			<form id="add-form" class="add-form" hidden novalidate>
+				<p class="form-label">だれ？（アイコンを選ぶ）</p>
+				<!-- ロールのアイコンは app.js が作る -->
+				<div id="role-picker" class="role-picker"></div>
+				<label for="name-input">名前（呼び名）</label>
+				<div class="add-row">
+					<input type="text" id="name-input" class="name-input" maxlength="10" placeholder="例：お父さん、長男" autocomplete="off">
+					<button type="submit" id="add-btn" class="add-btn">追加</button>
+				</div>
+				<p class="note">フルネームや住所などの個人情報は入れないでください</p>
+				<p id="add-message" class="message" role="alert"></p>
+			</form>
 		</section>
+
+		<!-- 家族カードは app.js がこの中に作る -->
+		<ul id="status-list" class="status-list"></ul>
 
 		<div class="footer-actions">
-			<button type="button" id="reset-btn" class="reset-btn">全部消す</button>
+			<button type="button" id="reset-btn" class="reset-btn">今日の答えを全部消す</button>
 		</div>
 	</main>
 
