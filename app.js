@@ -386,7 +386,12 @@ function selectRole(key) {
 	// 名前が空か、前に選んだロール名のままなら、ロール名を入れてあげる
 	const chosen = avatarOf(ui.role);
 	if (!input.value || (previous && input.value === previous.label)) {
-		input.value = chosen ? chosen.label : "";
+		let suggested = chosen ? chosen.label : "";
+		let suffix = 2;
+		while (chosen && state.members.some((member) => member.name === suggested)) {
+			suggested = `${chosen.label}${suffix++}`;
+		}
+		input.value = suggested;
 	}
 }
 
