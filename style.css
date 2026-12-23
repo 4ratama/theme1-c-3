@@ -111,7 +111,7 @@ button:focus-visible {
 /* ===== タブ ===== */
 .tabs {
 	display: grid;
-	grid-template-columns: 0.8fr 1fr 1fr 1.3fr;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 6px;
 	padding: 6px;
 	background: rgba(255, 255, 255, 0.6);
