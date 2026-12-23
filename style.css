@@ -50,12 +50,6 @@ body {
 	color: var(--accent);
 }
 
-.title-icon {
-	display: inline-block;
-	margin-right: 6px;
-	animation: wobble 3s ease-in-out infinite;
-}
-
 .app-sub {
 	margin: 6px 0 0;
 	color: var(--sub);
@@ -590,16 +584,6 @@ button:focus-visible {
 	100% {
 		transform: scale(1);
 		box-shadow: 0 0 0 12px rgba(217, 86, 15, 0);
-	}
-}
-
-@keyframes wobble {
-	0%,
-	100% {
-		transform: rotate(0);
-	}
-	50% {
-		transform: rotate(-8deg);
 	}
 }
 
