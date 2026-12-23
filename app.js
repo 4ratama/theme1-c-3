@@ -489,7 +489,10 @@ $("family-size").addEventListener("change", (event) => {
 });
 
 $("reset-btn").addEventListener("click", () => {
-	if (confirm("本当に消しますか？")) store.clearStatuses(viewDate());
+	const date = viewDate();
+	if (confirm(`${titleOf(date)}の全員分の答えを削除します。\n家族の登録や、ほかの日の回答は削除されません。よろしいですか？`)) {
+		store.clearStatuses(date);
+	}
 });
 
 // ===== 7. 開始 =====
